@@ -68,38 +68,33 @@ I uploaded a group photo where everyone faces the camera. Every face was detecte
 
 ![Group photo](media/02-group-forward.png)
 
-### 3. Photo with GPS location (exposure report)
-The photo I first tried did not contain a GPS location, so I made a copy of one of my photos with GPS tags added using a short Pillow script (latitude 45.52 N, longitude 122.675 W). The report showed "High exposure" with the message that it shows exactly where the photo was taken, listed the coordinates 45.52, -122.675 with a map link, and said the protected copy contains none of the tags. Result: it worked properly.
-
-![GPS report](media/03-gps-report.png)
-
-### 4. Photo without GPS (exposure report)
+### 43. Photo without GPS (exposure report)
 I uploaded an iPhone photo that has no GPS location. The report showed "Low exposure" with the message that it shows the camera model and when the photo was taken. It listed the camera maker (Apple), camera model (iPhone 12), software, date taken, date modified, and lens, and it said 46 metadata tags were found in the original file and the protected copy contains none of them. Result: it worked properly, and no location was reported.
 
 ![No GPS report](media/01-solo-photo.png)
 
-### 5. The three hiding modes
+### 4. The three hiding modes
 I protected the same photo with Blur, Pixelate, and Black box. All three modes hid the faces. Result: it worked properly in all three modes.
 
 ![Blur](media/01-solo-photo.png)
 ![Pixelate](media/06-mode-pixelate.png)
 ![Black box](media/07-mode-box.png)
 
-### 6. Strength slider (3 versus 9)
+### 5. Strength slider (3 versus 9)
 I protected the same photo with the strength slider at 3 and at 9 in the same mode. Both settings hid the face and the slider changed the effect. Result: it worked properly.
 
 ![Strength 3](media/08-strength-3.png)
 ![Strength 9](01-solo-photo.png)
 
-### 7. iPhone HEIC group photo (known limitation)
+### 6. iPhone HEIC group photo (known limitation)
 I uploaded a HEIC group photo of 4 people with some faces cropped, looking down, or turned away. The HEIC file loaded and the orientation was correct, but the automatic detector found only 1 of the 4 faces. This is a limit of the Haar frontal detector (see Findings during implementation), and it is why the manual boxes exist.
 
 ![HEIC missed faces](media/11-manual-boxes.png)
 
-### 8. Draw-your-own boxes
+### 7. Draw-your-own boxes
 On the same HEIC photo I drew boxes over the missed faces and pressed Apply boxes. The Protected photo updated with all the faces hidden, and the `/refine` request took 2.8 s at 0.1 CPU. The screenshot also shows the request times in the browser's Network tab.
 
 ![Manual boxes](media/11-manual-boxes.png)
 
-### 9. Speed on the free-tier limits
+### 8. Speed on the free-tier limits
 With `--cpus=0.1 --memory=512m`, `/process` took 16.9 s and `/refine` took 2.8 s (see the Network tab in the screenshot for test 8). Because the free server is slow, the first upload can take a while.
